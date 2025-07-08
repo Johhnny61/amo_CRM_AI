@@ -16,6 +16,8 @@ export async function sendMessageToAmo(chat_id, message) {
     },
   };
   try {
+    console.log('amoCRM URL:', url);
+    console.log('chat_id:', chat_id);
     const res = await axios.post(url, data, {
       headers: {
         Authorization: `Bearer ${access_token}`,
