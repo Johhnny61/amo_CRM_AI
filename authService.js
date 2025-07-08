@@ -45,10 +45,15 @@ export async function refreshTokens() {
     redirect_uri: AMO_REDIRECT_URI,
   };
   console.log('refreshTokens() POST data:', { ...data, client_secret: data.client_secret ? '***' : undefined, refresh_token: data.refresh_token ? '***' : undefined });
-  const res = await axios.post(url, data);
-  console.log('refreshTokens() response:', res.data);
-  await saveTokens(res.data);
-  return res.data.access_token;
+  try {
+    const res = await axios.post(url, data);
+    console.log('refreshTokens() response:', res.data);
+    await saveTokens(res.data);
+    return res.data.access_token;
+  } catch (error) {
+    console.error('refreshTokens() error:', error.response?.data || error.message);
+    throw error;
+  }
 }
 
 // Получить access_token, обновить если истёк
