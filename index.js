@@ -53,6 +53,13 @@ app.get('/oauth/callback', async (req, res) => {
   }
 });
 
+app.use(cors({
+    origin:'https://mobilonchatitt8.amocrm.ru',
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Authorization", "Content-Type"]
+  }));
+
 // Проверка подключения к БД
 pool.connect()
   .then(() => {
@@ -65,3 +72,5 @@ pool.connect()
     console.error('Ошибка подключения к базе данных:', err.message);
     process.exit(1);
   }); 
+
+  
