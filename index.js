@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import webhookHandler from './webhookHandler.js';
 import pool from './db.js';
+import axios from 'axios';
 dotenv.config();
 
 const app = express();
@@ -27,6 +28,29 @@ app.use('/', webhookHandler);
 
 app.get('/', (req, res) => {
   res.send('amoCRM GPT-бот работает');
+});
+
+app.get('/oauth/callback', async (req, res) => {
+  const { code } = req.query;
+  if (!code) {
+    return res.status(400).send('Нет code в query');
+  }
+  // Здесь обмен code на токены
+  try {
+    const data = {
+      client_id: process.env.AMO_CLIENT_ID,
+      client_secret: process.env.AMO_CLIENT_SECRET,
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: process.env.AMO_REDIRECT_URI,
+    };
+    const response = await axios.post('https://www.amocrm.ru/oauth2/access_token', data);
+    // Можно сразу сохранить токены в базу, если хотите
+    // await saveTokens(response.data);
+    res.send('Токены успешно получены! Скопируйте refresh_token в Railway: ' + response.data.refresh_token);
+  } catch (error) {
+    res.status(500).send('Ошибка обмена code на токены: ' + (error.response?.data?.hint || error.message));
+  }
 });
 
 // Проверка подключения к БД
