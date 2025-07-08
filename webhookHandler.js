@@ -7,6 +7,15 @@ const router = express.Router();
 router.post('/webhook', async (req, res) => {
   try {
     console.log('Webhook body:', req.body);
+    if (req.body.message && req.body.message.add) {
+      console.log('message.add:', req.body.message.add);
+    }
+    if (req.body.talk && req.body.talk.add) {
+      console.log('talk.add:', req.body.talk.add);
+    }
+    if (req.body.unsorted && req.body.unsorted.add) {
+      console.log('unsorted.add:', req.body.unsorted.add);
+    }
     const { message, chat_id } = req.body;
     if (!message || !chat_id) {
       return res.status(400).json({ error: 'Нет message или chat_id' });
