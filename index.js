@@ -7,16 +7,6 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Логирование сырого тела запроса
-app.use((req, res, next) => {
-  let data = '';
-  req.on('data', chunk => { data += chunk; });
-  req.on('end', () => {
-    if (data) console.log('Raw body:', data);
-    next();
-  });
-});
-
 // Поддержка urlencoded и json
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
