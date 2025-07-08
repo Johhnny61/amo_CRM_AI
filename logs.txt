@@ -1,0 +1,51 @@
+        VK.Retargeting.Init("VK-RTRG-183809-7ek15"),
+
+        VK.Retargeting.Hit()
+
+        VK.Retargeting.Init("VK-RTRG-361827-a1TtO"),
+
+        VK.Retargeting.Hit()
+
+      }
+
+    },
+
+    t.nonce='e9af510aa1a2';
+
+    document.head.appendChild(t)}();
+
+</script>
+
+<noscript>
+
+  <img src="https://vk.com/rtrg?p=VK-RTRG-183809-7ek15"; style="position:fixed; left:-999px;" alt=""/>
+
+  <img src="https://vk.com/rtrg?p=VK-RTRG-361827-a1TtO"; style="position:fixed; left:-999px;" alt=""/>
+
+</noscript>  
+
+<script type="text/javascript" nonce="e9af510aa1a2" id="amo_pixel_identifier_js" async="async" src="//piper.amocrm.ru/pixel/js/identifier/pixel_identifier.js"></script>
+
+<script type="text/javascript" nonce="e9af510aa1a2" async="async" src="/static/js/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js?1751881687"></script>
+
+<script type="text/javascript" nonce="e9af510aa1a2" src="/static/app.js?1751881687"></script>
+
+<script  nonce="e9af510aa1a2" src="https://www.google.com/recaptcha/api.js?render=explicit"; async defer></script>
+
+ 
+
+</body>
+
+</html>
+
+<!--
+
+Performance optimized by W3 Total Cache. Learn more: https://www.boldgrid.com/w3-total-cache/
+
+
+
+Served from: www.amocrm.ru @ 2025-07-08 12:53:40 by W3 Total Cache
+
+-->
+
+Ошибка webhookHandler: Ошибка отправки в amoCRM

@@ -1,10 +1,13 @@
 import axios from 'axios';
 import { getAccessToken } from './authService.js';
+import dotenv from 'dotenv';
+dotenv.config();
+const AMO_DOMAIN = process.env.AMO_DOMAIN || 'mobilonchatitt8.amocrm.ru';
+const url = `https://${AMO_DOMAIN}/api/v4/chats/messages`;
 
 // Отправить сообщение в чат amoCRM
 export async function sendMessageToAmo(chat_id, message) {
   const access_token = await getAccessToken();
-  const url = `https://www.amocrm.ru/api/v4/chats/messages`;
   const data = {
     chat_id,
     message: {
